@@ -58,7 +58,9 @@ def test_align_wrapper_invokes_mfa_and_consumes_textgrid(monkeypatch, tmp_path):
 
     def run(command, *, check):
         assert check and command[:2] == ["fake-mfa", "align_one"]
-        assert command[7:] == ["--output_format", "long_textgrid", "--g2p_model_path", "japanese_mfa"]
+        assert command[7:10] == ["--output_format", "long_textgrid", "--temporary_directory"]
+        assert Path(command[10]).is_dir() and Path(command[10]).parent == Path(command[6]).parent
+        assert command[11:] == ["--g2p_model_path", "japanese_mfa"]
         Path(command[6]).write_text(grid(), encoding="utf-8")
 
     monkeypatch.setattr("ja_lip_curves.cli.subprocess.run", run)

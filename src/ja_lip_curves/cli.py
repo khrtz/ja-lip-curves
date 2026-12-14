@@ -12,6 +12,8 @@ from .curves import Phone, build_curves, read_textgrid
 def align_mfa(args) -> tuple[list[Phone], float]:
     with tempfile.TemporaryDirectory(prefix="ja-lip-curves-") as tmp:
         out = Path(tmp) / "aligned.TextGrid"
+        workspace = Path(tmp) / "mfa-work"
+        workspace.mkdir()
         command = [
             args.mfa,
             "align_one",
@@ -22,6 +24,8 @@ def align_mfa(args) -> tuple[list[Phone], float]:
             str(out),
             "--output_format",
             "long_textgrid",
+            "--temporary_directory",
+            str(workspace),
         ]
         if args.g2p:
             command.extend(("--g2p_model_path", args.g2p))

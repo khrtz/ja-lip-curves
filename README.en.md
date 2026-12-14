@@ -13,7 +13,7 @@ Convert Japanese phone intervals to normalized VRM vowel and rest curves. The JS
 Requires Python 3.10 or newer
 
 ```sh
-python -m pip install https://github.com/khrtz/ja-lip-curves/releases/download/v0.1.0/ja_lip_curves-0.1.0-py3-none-any.whl
+python -m pip install https://github.com/khrtz/ja-lip-curves/releases/download/v0.1.1/ja_lip_curves-0.1.1-py3-none-any.whl
 ```
 
 ```sh
@@ -23,7 +23,16 @@ ja-lip-curves textgrid take.TextGrid curves.json --fps 60
 
 For a long-format TextGrid with multiple phone tiers, pass `--tier`. Hard closures and silence stay closed, and short consonant intervals can bridge neighboring vowels. The [Godot import example](examples/godot_mouth.gd) maps channels to rig-specific blend shape names.
 
-For sound plus a finalized transcript, install the Japanese dictionary, acoustic model, and G2P in [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io/en/latest/user_guide/workflows/alignment.html), then run `ja-lip-curves align take.wav take.txt curves.json`. The bundled timing demo uses synthetic annotations.
+For sound plus a finalized transcript, add `spacy`, `sudachipy`, and `sudachidict-core` to a [Montreal Forced Aligner 3.x](https://montreal-forced-aligner.readthedocs.io/en/latest/user_guide/workflows/alignment.html) environment. Download the Japanese models and run the aligner in that environment:
+
+```sh
+mfa model download acoustic japanese_mfa
+mfa model download dictionary japanese_mfa
+mfa model download g2p japanese_mfa
+ja-lip-curves align take.wav take.txt curves.json
+```
+
+The bundled timing demo uses synthetic annotations.
 
 ## Demo and tests
 
