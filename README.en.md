@@ -1,0 +1,36 @@
+# Japanese Lip Curves
+
+[日本語](README.md) · [CI](https://github.com/khrtz/ja-lip-curves/actions/workflows/ci.yml) · [Releases](https://github.com/khrtz/ja-lip-curves/releases)
+
+![Japanese phone intervals and the resulting VRM-vowel and rest curves.](docs/overview.png)
+
+Convert Japanese phone intervals to normalized VRM vowel and rest curves. The JSON output can be edited independently of a particular model or remapped to a rig's morph target names.
+
+## Getting started
+
+
+
+Requires Python 3.10 or newer
+
+```sh
+python -m pip install https://github.com/khrtz/ja-lip-curves/releases/download/v0.1.0/ja_lip_curves-0.1.0-py3-none-any.whl
+```
+
+```sh
+ja-lip-curves phones examples/ohayou.json curves.json
+ja-lip-curves textgrid take.TextGrid curves.json --fps 60
+```
+
+For a long-format TextGrid with multiple phone tiers, pass `--tier`. Hard closures and silence stay closed, and short consonant intervals can bridge neighboring vowels. The [Godot import example](examples/godot_mouth.gd) maps channels to rig-specific blend shape names.
+
+For sound plus a finalized transcript, install the Japanese dictionary, acoustic model, and G2P in [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io/en/latest/user_guide/workflows/alignment.html), then run `ja-lip-curves align take.wav take.txt curves.json`. The bundled timing demo uses synthetic annotations.
+
+## Demo and tests
+
+```sh
+python -m pip install -e ".[test]"
+python examples/demo.py
+python -m pytest
+```
+
+[MIT License](LICENSE)
