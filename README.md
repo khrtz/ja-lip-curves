@@ -25,6 +25,8 @@ ja-lip-curves textgrid take.TextGrid curves.json --fps 60
 
 音声と確定台詞から始める場合は [Montreal Forced Aligner 3.x](https://montreal-forced-aligner.readthedocs.io/en/latest/user_guide/workflows/alignment.html) の環境に `spacy`、`sudachipy`、`sudachidict-core` を追加します。日本語モデルを揃えてから次を実行してください。
 
+MFA 3.4.5 に同梱される文字カテゴリ定義は SudachiPy 0.6 系を想定しています。`NOOOVBOW2` エラーが出る場合は、MFA 環境内で `python -m pip install sudachipy==0.6.11 sudachidict-core==20260428` を実行してください。
+
 ```sh
 mfa model download acoustic japanese_mfa
 mfa model download dictionary japanese_mfa

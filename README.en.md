@@ -25,6 +25,8 @@ For a long-format TextGrid with multiple phone tiers, pass `--tier`. Hard closur
 
 For sound plus a finalized transcript, add `spacy`, `sudachipy`, and `sudachidict-core` to a [Montreal Forced Aligner 3.x](https://montreal-forced-aligner.readthedocs.io/en/latest/user_guide/workflows/alignment.html) environment. Download the Japanese models and run the aligner in that environment:
 
+MFA 3.4.5 ships a character-category definition for SudachiPy 0.6. If you see `NOOOVBOW2`, run `python -m pip install sudachipy==0.6.11 sudachidict-core==20260428` inside the MFA environment.
+
 ```sh
 mfa model download acoustic japanese_mfa
 mfa model download dictionary japanese_mfa
